@@ -1,0 +1,72 @@
+[
+  {
+    "rxcui": "860975",
+    "brand_name": "Lipitor",
+    "generic_name": "Atorvastatin",
+    "active_ingredients": ["Atorvastatin"],
+    "class": "Statin"
+  },
+  {
+    "rxcui": "861634",
+    "brand_name": "Zestril",
+    "generic_name": "Lisinopril",
+    "active_ingredients": ["Lisinopril"],
+    "class": "ACE Inhibitor"
+  },
+  {
+    "rxcui": "206840",
+    "brand_name": "Advil",
+    "generic_name": "Ibuprofen",
+    "active_ingredients": ["Ibuprofen"],
+    "class": "NSAID"
+  },
+  {
+    "rxcui": "1191",
+    "brand_name": "Bayer",
+    "generic_name": "Aspirin",
+    "active_ingredients": ["Aspirin"],
+    "class": "NSAID"
+  },
+  {
+    "rxcui": "3262",
+    "brand_name": "K-Tab",
+    "generic_name": "Potassium Chloride",
+    "active_ingredients": ["Potassium"],
+    "class": "Electrolyte"
+  },
+  {
+    "rxcui": "214178",
+    "brand_name": "Glucophage",
+    "generic_name": "Metformin",
+    "active_ingredients": ["Metformin"],
+    "class": "Antidiabetic"
+  },
+  {
+    "rxcui": "313982",
+    "brand_name": "Synthroid",
+    "generic_name": "Levothyroxine",
+    "active_ingredients": ["Levothyroxine Sodium"],
+    "class": "Thyroid Hormone"
+  },
+  {
+    "rxcui": "6883",
+    "brand_name": "Amoxil",
+    "generic_name": "Amoxicillin",
+    "active_ingredients": ["Amoxicillin"],
+    "class": "Antibiotic"
+  },
+  {
+    "rxcui": "30730",
+    "brand_name": "Norvasc",
+    "generic_name": "Amlodipine",
+    "active_ingredients": ["Amlodipine"],
+    "class": "Calcium Channel Blocker"
+  },
+  {
+    "rxcui": "105374",
+    "brand_name": "Singulair",
+    "generic_name": "Montelukast",
+    "active_ingredients": ["Montelukast"],
+    "class": "Leukotriene Receptor Antagonist"
+  }
+]

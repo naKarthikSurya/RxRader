@@ -1,0 +1,11 @@
+CITY DIAGNOSTICS LABORATORY
+Report Date: 03-Jul-2026
+Patient: J. Doe    Age: 52    Sex: M
+
+TEST                     RESULT      UNIT       REFERENCE RANGE    FLAG
+Hemoglobin A1c (HbA1c)   6.5         %          4.0 - 5.6          H
+TSH                      2.1         uIU/mL     0.4 - 4.0
+Serum Potassium          5.4         mmol/L     3.5 - 5.1          H
+Fasting Glucose          118         mg/dL      70 - 99            H
+
+End of report. Verified by: Lab Director

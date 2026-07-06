@@ -1,0 +1,57 @@
+[
+  {
+    "aliases": ["hba1c", "hemoglobin a1c", "a1c", "glycated hemoglobin"],
+    "loinc": "4548-4",
+    "name": "Hemoglobin A1c",
+    "normal_range": {
+      "low": null,
+      "high": 5.7,
+      "unit": "%"
+    },
+    "notes": "Values between 5.7% and 6.4% indicate prediabetes; 6.5% or higher indicates diabetes."
+  },
+  {
+    "aliases": ["tsh", "thyroid stimulating hormone"],
+    "loinc": "83112-3",
+    "name": "Thyroid Stimulating Hormone",
+    "normal_range": {
+      "low": 0.4,
+      "high": 4.0,
+      "unit": "uIU/mL"
+    },
+    "notes": "TSH levels can help diagnose thyroid disorders."
+  },
+  {
+    "aliases": ["potassium", "k", "serum potassium"],
+    "loinc": "2823-3",
+    "name": "Potassium (Serum)",
+    "normal_range": {
+      "low": 3.5,
+      "high": 5.0,
+      "unit": "mmol/L"
+    },
+    "notes": "High or low potassium levels can affect heart function."
+  },
+  {
+    "aliases": ["glucose", "blood sugar", "fasting glucose"],
+    "loinc": "2339-0",
+    "name": "Glucose (Fasting)",
+    "normal_range": {
+      "low": 70.0,
+      "high": 100.0,
+      "unit": "mg/dL"
+    },
+    "notes": "Fasting blood sugar of 100-125 mg/dL suggests prediabetes; 126 mg/dL or higher suggests diabetes."
+  },
+  {
+    "aliases": ["creatinine", "serum creatinine"],
+    "loinc": "2160-0",
+    "name": "Creatinine (Serum)",
+    "normal_range": {
+      "low": 0.6,
+      "high": 1.2,
+      "unit": "mg/dL"
+    },
+    "notes": "Used to assess kidney function."
+  }
+]

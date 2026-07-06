@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareCue | Conversational Triage & Document Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#landing-main" class="skip-link">Skip to Content</a>
+
+    <!-- Global Header -->
+    <header class="global-header sticky-header" id="global-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <a href="#" class="header-logo" onclick="showLandingView(); return false;" aria-label="CareCue Home">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>
+                </div>
+                <span class="logo-text">CareCue</span>
+            </a>
+
+            <!-- Desktop Navigation Links (Landing View only) -->
+            <nav class="header-nav-desktop" id="header-nav-desktop" aria-label="Main Navigation">
+                <a href="#pipeline-flow" class="nav-link">Agent Journey</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#guardrails" class="nav-link">Safety Guardrails</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+
+            <!-- Adaptive Action Center (CTAs or Chat Controls) -->
+            <div class="header-actions-area" id="header-actions-area">
+                <!-- Landing View CTA -->
+                <button class="btn btn-secondary btn-sm" id="landing-cta-btn" onclick="showChatView()" aria-label="Launch Chat Triage">
+                    Launch Chat Triage <i class="fa-solid fa-rocket" aria-hidden="true" style="margin-left: 6px;"></i>
+                </button>
+
+                <!-- Chat View Actions (Initially Hidden) -->
+                <div class="chat-header-actions hidden" id="chat-header-actions">
+                    <button class="btn btn-outline btn-sm" onclick="startNewSession()" title="Start New Session">
+                        <i class="fa-solid fa-plus"></i> <span class="btn-text">New Session</span>
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="toggleSidebar()" title="Session History">
+                        <i class="fa-solid fa-clock-rotate-left"></i> <span class="btn-text">History</span>
+                    </button>
+                    <span class="badge badge-success hidden" id="header-approved-badge">
+                        <i class="fa-solid fa-circle-check"></i> Approved
+                    </span>
+                    <button class="btn btn-ghost btn-sm" onclick="showLandingView()" title="Exit to Landing">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Trigger -->
+            <button class="btn btn-ghost header-menu-toggle" id="menu-toggle-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-nav-drawer hidden" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+            <div class="mobile-drawer-header">
+                <span class="logo-text">CareCue</span>
+                <button class="btn btn-ghost" id="menu-close-btn" aria-label="Close Menu">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <nav class="mobile-drawer-links" aria-label="Mobile Main Navigation">
+                <a href="#pipeline-flow" class="mobile-nav-link" onclick="closeMobileMenu()">Agent Journey</a>
+                <a href="#features" class="mobile-nav-link" onclick="closeMobileMenu()">Features</a>
+                <a href="#guardrails" class="mobile-nav-link" onclick="closeMobileMenu()">Safety Guardrails</a>
+                <a href="#faq" class="mobile-nav-link" onclick="closeMobileMenu()">FAQ</a>
+                <hr class="mobile-drawer-divider">
+                <button class="btn btn-secondary btn-block" onclick="showChatView(); closeMobileMenu();">
+                    Launch Chat Triage <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- View 1: Separate Landing Page -->
+    <div id="landing-view" class="landing-container">
+        <!-- Floating Glassmorphic Background Blobs -->
+        <div class="landing-blob blob-1"></div>
+        <div class="landing-blob blob-2"></div>
+        <div class="landing-blob blob-3"></div>
+
+        <header class="landing-header animated fadeIn">
+            <div class="logo-area center">
+                <div class="logo-icon large pulse-glow">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <h1 class="brand-title">CareCue</h1>
+                <span class="badge badge-safety">Triage Support System</span>
+            </div>
+        </header>
+
+        <main class="landing-main" id="landing-main">
+            <!-- Hero section -->
+            <section class="hero-section animated fadeInUp delay-1">
+                <div class="hero-copy">
+                    <span class="hero-kicker">
+                        <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+                        Non-diagnostic document support
+                    </span>
+                    <h2>Turn medical paperwork into safer doctor questions.</h2>
+                    <p class="hero-subtitle">
+                        Upload prescriptions or lab reports, review grounded reference checks, and leave with a concise checklist for your next clinician visit.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg pulse-hover" onclick="showChatView()">
+                            Launch Chat Triage <i class="fa-solid fa-rocket" style="margin-left: 8px;"></i>
+                        </button>
+                        <a class="btn btn-outline btn-lg" href="#pipeline-flow">
+                            View Agent Flow <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div class="hero-proof" aria-label="CareCue workflow highlights">
+                        <span><strong>3</strong> specialist agents</span>
+                        <span><strong>5</strong> MCP tools</span>
+                        <span><strong>24h</strong> in-memory sessions</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Document triage preview">
+                    <div class="hero-visual-header">
+                        <span class="hero-window-dot"></span>
+                        <span class="hero-window-dot"></span>
+                        <span class="hero-window-dot"></span>
+                        <span class="hero-status-pill">Review gate active</span>
+                    </div>
+                    <div class="hero-document-panel">
+                        <div class="doc-icon"><i class="fa-solid fa-file-medical" aria-hidden="true"></i></div>
+                        <div>
+                            <span class="doc-label">Uploaded document</span>
+                            <h3>Prescription + Lab Report</h3>
+                        </div>
+                    </div>
+                    <div class="hero-check-list">
+                        <div class="hero-check-row">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Medication names normalized</span>
+                        </div>
+                        <div class="hero-check-row warning">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span>Interaction flagged for review</span>
+                        </div>
+                        <div class="hero-check-row">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Lab values matched to ranges</span>
+                        </div>
+                    </div>
+                    <div class="hero-question-preview">
+                        <span>Clinician checklist</span>
+                        <p>Can we review this interaction and confirm whether any follow-up is needed?</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visual Agent Journey Flow -->
+            <section id="pipeline-flow" class="pipeline-flow-section animated fadeInUp delay-2">
+                <h3 class="section-title">The CareCue Agent Journey</h3>
+                <div class="flow-container">
+                    <div class="flow-step">
+                        <div class="step-num">1</div>
+                        <h4>Upload</h4>
+                        <p>Attach prescription or lab report</p>
+                    </div>
+                    <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+                    <div class="flow-step">
+                        <div class="step-num">2</div>
+                        <h4>Extract</h4>
+                        <p>Gemini multimodal schema parse</p>
+                    </div>
+                    <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+                    <div class="flow-step">
+                        <div class="step-num">3</div>
+                        <h4>Verify</h4>
+                        <p>RxNorm & LOINC server lookups</p>
+                    </div>
+                    <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+                    <div class="flow-step">
+                        <div class="step-num">4</div>
+                        <h4>Rewrite</h4>
+                        <p>Safety-calibrated patient queries</p>
+                    </div>
+                    <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+                    <div class="flow-step">
+                        <div class="step-num">5</div>
+                        <h4>Checklist</h4>
+                        <p>Export custom clinician checklist</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Features Cards Grid -->
+            <section id="features" class="features-grid animated fadeInUp delay-3">
+                <div class="feature-card">
+                    <div class="f-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                    <h3>Extractor Agent</h3>
+                    <p>Uses Gemini vision models to transcribe clinical entities from PDFs, handwriting, or camera captures.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-check"></i> OCR Document Transcription</li>
+                        <li><i class="fa-solid fa-check"></i> Pydantic Schema Parsing</li>
+                        <li><i class="fa-solid fa-check"></i> Confidence Score Calibration</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="f-icon"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                    <h3>Checker Agent</h3>
+                    <p>Connects to local reference server MCP tools to resolve code systems and cross-validate warnings.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-check"></i> RxNorm Drug Name Mapping</li>
+                        <li><i class="fa-solid fa-check"></i> openFDA Boxed Warnings</li>
+                        <li><i class="fa-solid fa-check"></i> LOINC Lab Range Checks</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="f-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                    <h3>Advisor Agent</h3>
+                    <p>Drafts patient-centric summaries and queries using safety-focused clinician-rewrite instructions.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-check"></i> Patient-Voiced Questions</li>
+                        <li><i class="fa-solid fa-check"></i> Lab Context Descriptors</li>
+                        <li><i class="fa-solid fa-check"></i> Printable Checklist Generator</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Guardrails section -->
+            <section id="guardrails" class="guardrails-section animated fadeInUp delay-4">
+                <h3 class="section-title"><i class="fa-solid fa-shield-halved"></i> Active Triage Guardrails</h3>
+                <div class="guardrail-grid">
+                    <div class="guardrail-card">
+                        <h5>Input Guardrail</h5>
+                        <p>Deterministic regex scans filter user-typed inputs for diagnosis-seeking questions and prompt-injection before spending model tokens.</p>
+                    </div>
+                    <div class="guardrail-card">
+                        <h5>Clinical Review Gate</h5>
+                        <p>Surfaces all parsed data in an editable layout, allowing clinical review edits before generating patient questions.</p>
+                    </div>
+                    <div class="guardrail-card">
+                        <h5>Output Policy Scanner</h5>
+                        <p>Scans generated summaries to quarantine and replace diagnostic claims or dosing prescriptions with fallback warnings.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Accordion Section -->
+            <section id="faq" class="faq-section animated fadeInUp delay-4">
+                <h3 class="section-title">Frequently Asked Questions</h3>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this.parentElement)">
+                            <span>How does CareCue safeguard my medical data privacy?</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" role="region" aria-label="Privacy Answer">
+                            <p>CareCue utilizes in-memory session processing. Uploaded PDFs or images are temporary and are deleted immediately after transcription. No personal health information (PHI) is persisted on server storage.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this.parentElement)">
+                            <span>Can CareCue diagnose or change my medical dosages?</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" role="region" aria-label="Diagnosis Answer">
+                            <p>No. CareCue is strictly non-diagnostic. The built-in safety policy filters intercept diagnoses and prescriptions, directing you to consult your primary care clinician instead.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this.parentElement)">
+                            <span>What medical standard databases does the agent call?</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" role="region" aria-label="Databases Answer">
+                            <p>CareCue connects to RxNorm (for RxCUI drug code resolutions), openFDA (for official drug boxed warning label lookups), and LOINC (for standard lab code mapping and range validations).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Global Footer -->
+        <footer class="global-footer" id="global-footer">
+            <div class="footer-container">
+                <!-- Top Section -->
+                <div class="footer-top">
+                    <!-- Brand & Mission Column -->
+                    <div class="footer-col brand-col">
+                        <div class="footer-logo">
+                            <div class="logo-icon-wrapper">
+                                <i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>
+                            </div>
+                            <span class="logo-text">CareCue</span>
+                        </div>
+                        <p class="footer-mission">
+                            Empowering patients with safety-first clinical document analysis, normalizing data using standard medical reference lookups.
+                        </p>
+                        <div class="footer-tech-stack">
+                            <span class="tech-tag">Gemini API</span>
+                            <span class="tech-tag">FastMCP</span>
+                            <span class="tech-tag">Antigravity SDK</span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation / Service Links -->
+                    <div class="footer-col">
+                        <h4>Capabilities</h4>
+                        <ul>
+                            <li><a href="#" onclick="showChatView(); return false;">Document OCR Parse</a></li>
+                            <li><a href="#" onclick="showChatView(); return false;">RxNorm Ingredient Check</a></li>
+                            <li><a href="#" onclick="showChatView(); return false;">openFDA Warning Scans</a></li>
+                            <li><a href="#" onclick="showChatView(); return false;">LOINC Lab Checks</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Medical Disclaimer -->
+                <div class="footer-disclaimer-box">
+                    <p><strong><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Critical Medical Disclaimer:</strong> CareCue is an informational triage support tool powered by generative artificial intelligence. It does not replace medical advice, diagnoses, dosage checks, or clinical decision-making. Always consult your primary care clinician or pharmacist before altering medications or interpreting lab values. In the event of a medical emergency, call emergency services immediately.</p>
+                </div>
+
+                <!-- Bottom Copyright / Legal Rows -->
+                <div class="footer-bottom">
+                    <p class="copyright">&copy; 2026 CareCue Capstone. All rights reserved.</p>
+                    <div class="footer-legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Accessibility Statement (WCAG AA)</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- View 2: Full Screen Chat Triage Page -->
+    <div id="chat-view" class="chat-view-container hidden">
+        <!-- Floating Glassmorphic Background Blobs -->
+        <div class="landing-blob blob-1"></div>
+        <div class="landing-blob blob-2"></div>
+        <div class="landing-blob blob-3"></div>
+
+        <!-- Sessions History Sidebar -->
+        <aside id="sessions-sidebar" class="sessions-sidebar hidden">
+            <div class="sessions-sidebar-header">
+                <span><i class="fa-solid fa-clock-rotate-left"></i> Session History</span>
+                <button class="btn btn-outline btn-sm" onclick="closeSidebar()" title="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="sessions-list" id="sessions-list">
+                <p class="sessions-empty">No past sessions yet.</p>
+            </div>
+        </aside>
+
+        <main class="chat-container full-width">
+            <!-- Header bar -->
+            <header class="chat-header">
+                <button class="btn btn-outline btn-sm" onclick="showLandingView()">
+                    <i class="fa-solid fa-house"></i> Home
+                </button>
+
+                <div class="chat-header-info">
+                    <h2>Conversational Triage</h2>
+                    <p>Explain documents and discuss wellness safely</p>
+                </div>
+                <div class="header-badges">
+                    <button class="btn btn-outline btn-sm" onclick="startNewSession()" title="Start a fresh session">
+                        <i class="fa-solid fa-plus"></i> New Session
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="toggleSidebar()" title="Session history">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </button>
+                    <span class="badge badge-success hidden" id="approved-badge"><i class="fa-solid fa-circle-check"></i> Approved</span>
+                </div>
+            </header>
+
+            <!-- Chat Message Timeline -->
+            <section class="chat-timeline" id="chat-timeline">
+                <!-- Welcome Message from Assistant -->
+                <div class="chat-message assistant">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="message-bubble">
+                        <p>Hello! I'm <strong>CareCue</strong>, your safety-focused conversational companion. 🩺</p>
+                        <p>I can explain medication warnings, general lab results, or answer health questions. To analyze a specific document, click the paperclip icon in the input bar or use the options below.</p>
+                        <div class="welcome-actions" style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-outline btn-sm" onclick="triggerFileInput()">
+                                <i class="fa-solid fa-paperclip"></i> Upload Prescription/Lab Report
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="focusChatInput()">
+                                <i class="fa-solid fa-comments"></i> Ask a Health Question
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic elements will be appended here -->
+            </section>
+
+            <!-- Chat Input Form -->
+            <footer class="chat-input-area">
+                <form id="chat-form" onsubmit="sendChatMessage(event)">
+                    <!-- File selection overlay button -->
+                    <button type="button" class="btn btn-outline" id="chat-attach-btn" onclick="triggerFileInput()" title="Attach PDF or image">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="chat-file-input" class="hidden" accept="image/*,application/pdf" onchange="handleChatFileSelect()">
+                    
+                    <div class="chat-input-wrapper">
+                        <!-- File attached indicator tag (hidden initially) -->
+                        <div id="file-preview-area" class="file-preview-chip hidden">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span id="file-preview-name" class="filename-text"></span>
+                            <i class="fa-solid fa-circle-xmark remove-preview" onclick="clearFileSelection(event)"></i>
+                        </div>
+                        <input type="text" id="chat-input" placeholder="Ask a question or select a document to analyze..." autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="chat-send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Printable Checklist modal/container -->
+    <div class="print-overlay hidden" id="print-overlay" onclick="closePrintView()">
+        <div class="print-card" onclick="event.stopPropagation()">
+            <div class="print-header">
+                <h2>CareCue Clinician Checklist</h2>
+                <div class="print-actions">
+                    <button class="btn btn-secondary btn-sm" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+                    <button class="btn btn-outline btn-sm" onclick="closePrintView()">Close</button>
+                </div>
+            </div>
+            <div class="print-content" id="print-content">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
