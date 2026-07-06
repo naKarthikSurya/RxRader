@@ -1,0 +1,20 @@
+[
+  {
+    "drugs": ["861634", "3262"],
+    "severity": "High",
+    "description": "Lisinopril (Zestril) and Potassium Chloride. Concomitant use of ACE inhibitors and potassium supplements may result in hyperkalemia (high blood potassium levels), which can be dangerous.",
+    "question": "Should I confirm with my doctor if I need to monitor my potassium levels or adjust my dosage while taking both Lisinopril and a Potassium supplement?"
+  },
+  {
+    "drugs": ["206840", "1191"],
+    "severity": "Medium",
+    "description": "Ibuprofen and Aspirin. Both are NSAIDs. Taking them together increases the risk of gastrointestinal side effects such as stomach bleeding and ulcers.",
+    "question": "Should I ask if taking both Ibuprofen and Aspirin together is necessary, or if one should be stopped to reduce the risk of stomach bleeding?"
+  },
+  {
+    "drugs": ["861634", "206840"],
+    "severity": "Medium",
+    "description": "Lisinopril and Ibuprofen. NSAIDs like Ibuprofen may decrease the blood pressure lowering effect of ACE inhibitors like Lisinopril, and can increase the risk of kidney impairment.",
+    "question": "Should I ask if Ibuprofen might interfere with my blood pressure medication (Lisinopril) or affect my kidney function?"
+  }
+]

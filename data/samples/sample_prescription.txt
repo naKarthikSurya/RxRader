@@ -1,0 +1,13 @@
+GREENFIELD FAMILY CLINIC
+Dr. A. Rao, MBBS, MD (Internal Medicine)
+Date: 04-Jul-2026
+
+Patient: J. Doe    Age: 52    Sex: M
+
+Rx:
+1. Lisinopril 10 mg — one tablet by mouth once daily
+2. Potassium Chloride 20 mEq — one tablet by mouth once daily
+3. Ibuprofen 400 mg — one tablet by mouth as needed for pain, max 3/day
+
+Refills: 2
+Signature: (signed)
